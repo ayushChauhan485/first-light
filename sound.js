@@ -43,11 +43,16 @@ const Sound = (() => {
     else { const f = 4100 + R() * 350; for (let i = 0; i < 4; i++) tone(f, { at: i * .055, dur: .045, vol: .011, attack: .012 }); }
   }
 
-  const STAR = [440, 493.88, 587.33, 659.25, 739.99, 880], TICK = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25, 739.99, 880, 987.77];
+  const STAR = [440, 493.88, 587.33, 659.25, 739.99, 880];
   const fx = {
     tap() { tone(520, { dur: .09, vol: .07, to: 330 }); },
     lamp() { air(2600, 5200, { dur: .16, vol: .2, attack: .01 }); air(260, 900, { at: .12, dur: 1, vol: .42, attack: .16 }); for (let i = 0; i < 9; i++) air(1800 + R() * 2500, 1500, { at: .6 + R() * 1.5, dur: .03, vol: .11, attack: .002 }); bell(293.66, .06, .35, 2.6); },
-    tick(i) { bell(TICK[i], .1 + i * .006); tone(110, { dur: .2, vol: .16, to: 62 }); },
+    tick(i) { // a heartbeat under a wooden clock, stronger every second (i runs 0 to 9)
+      const k = .55 + i * .05, wood = i % 2 ? 1180 : 1560;
+      tone(wood, { dur: .07, vol: .13 * k, attack: .001, to: wood * .82 }); tone(wood * 2.7, { dur: .025, vol: .05 * k, attack: .001 }); air(3800, 2400, { dur: .03, vol: .16 * k, attack: .001 });
+      for (const [at, v] of [[.06, 1], [.3, .7]]) { tone(82, { at, dur: .26, vol: .5 * v * k, attack: .012, to: 44 }); tone(165, { at, dur: .15, vol: .2 * v * k, attack: .01, type: 'triangle', to: 88 }); }
+      if (i > 6) { const n = i - 6; air(500 * n, 1300 * n, { at: .1, dur: .95, vol: .05 * n, attack: .7 }); tone([293.66, 369.99, 440][n - 1], { type: 'triangle', at: .1, dur: 1.3, vol: .035 * n, attack: .5 }); }
+    },
     midnight() { tone(98, { dur: 1.8, vol: .34, to: 42 }); air(220, 2600, { dur: 2.6, vol: .16, attack: 1.1 }); pad([146.83, 220, 293.66, 369.99, 493.88], .05, 7, 1.4); [587.33, 739.99, 880, 1174.66, 1479.98].forEach((f, i) => bell(f, .055, .35 + i * .22, 3)); },
     photos() { for (let i = 0; i < 5; i++) { air(1400, 700, { at: .3 + i * .15, dur: .16, vol: .13, attack: .02 }); tone(900 + i * 60, { at: .4 + i * .15, dur: .04, vol: .045 }); } },
     flip() { air(900, 3200, { dur: .24, vol: .24, attack: .07 }); },
