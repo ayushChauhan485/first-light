@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#061c23">
+<title>First Light</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 9Q16 1 25 9L21 28H11Z' fill='%23ff8a4c'/%3E%3Cpath d='M12 20h8l-1 8h-6z' fill='%23ffe2a0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-scene="0">
+<canvas id="world" aria-hidden="true"></canvas>
+<button id="back" class="quiet" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Back</button>
+<main>
+  <section class="scene" aria-label="Lamp">
+    <button id="lamp" aria-label="Light the lamp">
+      <svg viewBox="0 0 200 290" aria-hidden="true">
+        <defs>
+          <linearGradient id="brass"><stop offset="0" stop-color="#6d3621"/><stop offset=".3" stop-color="#d98a5b"/><stop offset=".45" stop-color="#f3bd8c"/><stop offset=".7" stop-color="#b8623b"/><stop offset="1" stop-color="#5a2a1a"/></linearGradient>
+          <linearGradient id="pane" x2="0" y2="1"><stop offset="0" stop-color="#fbeedb" stop-opacity=".22"/><stop offset="1" stop-color="#fbeedb" stop-opacity=".07"/></linearGradient>
+          <radialGradient id="warm" cy=".68"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".45" stop-color="#ffb25e" stop-opacity=".85"/><stop offset="1" stop-color="#ff8a4c" stop-opacity=".4"/></radialGradient>
+        </defs>
+        <path d="M100-1400V22" class="cord"/>
+        <path d="M58 92C40 20 160 20 142 92" class="bail"/>
+        <circle cx="100" cy="32" r="9" class="bail"/>
+        <path d="M84 62h32l5 12H79Z" fill="url(#brass)"/><path d="M60 92Q70 72 100 72T140 92Z" fill="url(#brass)"/>
+        <rect x="52" y="90" width="96" height="11" rx="5.5" fill="url(#brass)"/>
+        <path d="M60 101H140Q160 168 138 236H62Q40 168 60 101Z" fill="url(#pane)"/>
+        <path class="fill" d="M60 101H140Q160 168 138 236H62Q40 168 60 101Z" fill="url(#warm)"/>
+        <g class="fire"><path d="M100 140C128 174 126 210 100 213 74 210 72 174 100 140Z" fill="#ff8a4c"/><path d="M100 160C119 184 117 210 100 212 83 210 81 184 100 160Z" fill="#ffc46b"/><path d="M100 182C109 195 108 210 100 211 92 210 91 195 100 182Z" fill="#fff6dc"/></g>
+        <path d="M84 101Q74 168 86 236M116 101Q126 168 114 236" stroke="url(#brass)" stroke-width="3" fill="none"/>
+        <path d="M66 118Q56 166 67 214" stroke="#fbeedb" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <path d="M91 212h18v24H91Z" fill="url(#brass)"/><rect x="54" y="234" width="92" height="10" rx="5" fill="url(#brass)"/><path d="M60 244h80l14 24q-54 12-108 0Z" fill="url(#brass)"/>
+      </svg>
+    </button>
+    <h1><span data-t="to"></span>, it is dark out here</h1>
+    <p>Somebody left you a lamp. Tap it to light the way into <span data-t="year"></span>.</p>
+  </section>
+
+  <section class="scene" aria-label="Countdown">
+    <svg id="string" aria-hidden="true"></svg>
+    <div id="count" aria-live="polite"></div>
+    <p>Watch the far shore. They are waiting up for you.</p>
+    <button class="quiet" id="skip">Skip to midnight</button>
+  </section>
+
+  <section class="scene" aria-label="Greeting">
+    <h1 class="huge"><span>Hello,</span> <span data-t="year"></span></h1>
+    <p class="lead"><span data-t="to"></span>, <span class="lower"></span></p>
+    <button class="main next">See the year we had</button>
+  </section>
+
+  <section class="scene wide" aria-label="Photos">
+    <h2>Hung out to keep</h2>
+    <div id="line" tabindex="0" aria-label="Photos, scroll sideways"><div id="track"><svg aria-hidden="true"></svg></div></div>
+    <button class="main next">Look up</button>
+  </section>
+
+  <section class="scene" aria-label="Wishes">
+    <h2>Join the stars</h2>
+    <div id="stars"><svg viewBox="0 0 320 260" aria-hidden="true"><path class="guide" d="M160 75 225 30 285 95 160 230 35 95 95 30Z"/><path class="heart" d="M160 75 225 30 285 95 160 230 35 95 95 30Z"/></svg></div>
+    <p id="wish" aria-live="polite"></p>
+    <button class="main next" id="wished" hidden>There is a letter too</button>
+  </section>
+
+  <section class="scene" aria-label="Letter">
+    <div id="note">
+      <div class="slice"><div class="face" aria-hidden="true"></div>
+        <div class="slice s2"><div class="face" aria-hidden="true"></div>
+          <div class="rear"><i id="seal"></i><b><small>For</small> <span data-t="to"></span></b><span>Tap to open</span></div>
+          <div class="slice s3"><div class="face" aria-hidden="true"></div><div class="rear"></div></div>
+        </div>
+      </div>
+      <button id="folded" aria-label="Open the letter"></button>
+    </div>
+    <article id="letter" class="sheet" hidden></article>
+    <button class="main next" id="read" hidden>Wait for the sun</button>
+  </section>
+
+  <section class="scene dawn" aria-label="Sunrise">
+    <h1>Good morning, <span data-t="to"></span></h1>
+    <p class="lead" data-t="closing"></p>
+    <p class="sign" data-t="from"></p>
+    <div class="row"><button class="main" id="again">Live the night again</button></div>
+    <p>Tap the sky to send up a lantern.</p>
+  </section>
+</main>
+<dialog id="big" aria-label="Photo"><img alt=""><p></p><div class="row"><button class="quiet" id="prev">Previous</button><button class="quiet" id="shut">Close</button><button class="quiet" id="nxt">Next</button></div></dialog>
+<script src="details.js"></script><script src="world.js"></script><script src="app.js"></script>
+</body>
+</html>
