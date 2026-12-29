@@ -10,11 +10,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-scene="0">
 <canvas id="world" aria-hidden="true"></canvas>
 <button id="back" class="quiet" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>Back</button>
+<button id="sound" class="quiet"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M3 7.5v5h3.5L11 16V4L6.5 7.5Z"/><path class="waves" d="M14.5 7.2q2 2.8 0 5.6M17.6 4.8q3.8 5.2 0 10.4"/><path class="cross" d="m15 7.5 5 5m0-5-5 5"/></svg><span></span></button>
 <main>
   <section class="scene" aria-label="Lamp">
     <button id="lamp" aria-label="Light the lamp">
@@ -90,6 +91,6 @@
   </section>
 </main>
 <dialog id="big" aria-label="Photo"><img alt=""><p></p><div class="row"><button class="quiet" id="prev">Previous</button><button class="quiet" id="shut">Close</button><button class="quiet" id="nxt">Next</button></div></dialog>
-<script src="details.js"></script><script src="world.js"></script><script src="app.js"></script>
+<script src="details.js?v=2"></script><script src="world.js?v=2"></script><script src="sound.js?v=2"></script><script src="app.js?v=2"></script>
 </body>
 </html>

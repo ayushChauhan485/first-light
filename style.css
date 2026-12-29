@@ -134,3 +134,6 @@ dialog .row{justify-content:space-between}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
 .scene:nth-child(2){padding-top:calc(min(150px,70px + 6vw) + 74px)}#count{margin-top:0}
 dialog p{padding-bottom:.4rem}dialog :focus-visible{outline-offset:-4px;outline-color:var(--dark)}
+#sound{position:fixed;z-index:3;top:.5rem;right:.6rem;display:flex;align-items:center;gap:.4rem;text-decoration:none}
+#sound svg{width:1.5rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sound .cross,#sound.off .waves{display:none}#sound.off .cross{display:inline}

@@ -11,24 +11,24 @@ function keepClear() { // lanterns fade while they pass behind words
   World.quiet(now > 1 && now !== 5 ? [...scenes[now].querySelectorAll('h1,h2,p,.main,.row,#stars')].map(n => n.getBoundingClientRect()) : []);
 }
 function go(i) {
-  clearTimeout(timer); now = i; document.body.dataset.scene = i; World.go(i);
+  clearTimeout(timer); now = i; document.body.dataset.scene = i; World.go(i); Sound.scene(i);
   scenes.forEach((s, k) => { s.classList.toggle('on', k === i); s.inert = k !== i; });
   scenes[i].scrollTop = 0; $('#back').hidden = i === 0; World.homes(i > 1 ? 10 : 0);
   if (i === 0) { $('#lamp').classList.remove('lit'); World.glow(0); }
   if (i === 1) countdown();
-  if (i === 2) World.release(innerWidth < 700 ? 46 : 80);
-  if (i === 3) hang();
+  if (i === 2) { World.release(innerWidth < 700 ? 46 : 80); Sound.play('midnight'); }
+  if (i === 3) { hang(); Sound.play('photos'); }
   if (i === 5) fold();
-  if (i === 6) World.release(10);
+  if (i === 6) { World.release(10); Sound.play('sunrise'); }
   keepClear(); setTimeout(keepClear, 2700);
 }
-$$('.next').forEach(b => b.onclick = () => go(now + 1));
-$('#back').onclick = () => go(now === 2 ? 0 : now - 1);
+$$('.next').forEach(b => b.onclick = () => { Sound.play('tap'); go(now + 1); });
+$('#back').onclick = () => { Sound.play('tap'); go(now === 2 ? 0 : now - 1); };
 $('#skip').onclick = () => go(2);
 $('#lamp').onclick = () => {
   const l = $('#lamp'); if (l.classList.contains('lit')) return;
   const r = l.getBoundingClientRect(); World.lampAt = [r.left + r.width / 2, r.top + r.height * .66];
-  l.classList.add('lit'); World.glow(1); timer = setTimeout(() => go(1), 2300);
+  l.classList.add('lit'); World.glow(1); Sound.play('lamp'); timer = setTimeout(() => go(1), 2300);
 };
 
 /* ---------- countdown: a lamp overhead and a home across the lake, each second ---------- */
@@ -44,7 +44,7 @@ function countdown() {
   let n = 10; const show = () => $('#count').replaceChildren(el('span', { textContent: n }));
   $$('#string g').forEach(l => l.classList.remove('lit')); show();
   const step = () => {
-    $$('#string g')[10 - n].classList.add('lit'); World.homes(11 - n); n--;
+    $$('#string g')[10 - n].classList.add('lit'); World.homes(11 - n); Sound.play('tick', 10 - n); n--;
     if (n) { show(); timer = setTimeout(step, 1000); } else timer = setTimeout(() => go(2), 700);
   };
   timer = setTimeout(step, 1500);
@@ -55,7 +55,7 @@ const LEAN = [['10px', '-2.4deg'], ['34px', '1.8deg'], ['4px', '-1.2deg'], ['38p
 D.photos.forEach((p, i) => {
   const b = el('button', { className: 'print' }); b.style.setProperty('--y', LEAN[i % 5][0]); b.style.setProperty('--r', LEAN[i % 5][1]);
   b.append(p.src ? el('img', { src: p.src, alt: '' }) : el('div', { className: 'blank', textContent: `Photo ${i + 1}` }), el('span', { textContent: p.caption }));
-  b.onclick = () => { if (p.src) { enlarge(i); $('#big').showModal(); } }; $('#track').append(b);
+  b.onclick = () => { if (p.src) { enlarge(i); Sound.play('flip'); $('#big').showModal(); } }; $('#track').append(b);
 });
 function hang() {
   const box = $('#track svg'), W = $('#track').offsetWidth, pegs = $$('.print').map(p => [p.offsetLeft + p.offsetWidth / 2, p.offsetTop - 3]); if (!pegs.length) return;
@@ -73,7 +73,7 @@ $('#line').addEventListener('scroll', e => { // prints swing as the line is pull
 }, { passive: true });
 const withPic = D.photos.map((p, i) => p.src ? i : -1).filter(i => i >= 0);
 function enlarge(i) { shown = i; const im = $('#big img'); im.src = D.photos[i].src; im.alt = D.photos[i].caption; $('#big p').textContent = D.photos[i].caption; }
-const turn = k => enlarge(withPic[(withPic.indexOf(shown) + k + withPic.length) % withPic.length]);
+const turn = k => { Sound.play('flip'); enlarge(withPic[(withPic.indexOf(shown) + k + withPic.length) % withPic.length]); };
 $('#prev').onclick = () => turn(-1); $('#nxt').onclick = () => turn(1); $('#shut').onclick = () => $('#big').close();
 $('#big').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
 $('#big').onkeydown = e => { if (e.key === 'ArrowLeft') turn(-1); if (e.key === 'ArrowRight') turn(1); };
@@ -85,9 +85,9 @@ const tags = [], stars = P.map((p, i) => {
   const b = el('button'), tag = el('span', { className: 'tag ' + p[2], textContent: D.wishes[i] }); b.setAttribute('aria-label', `Star ${i + 1}`); tag.setAttribute('aria-hidden', 'true');
   for (const n of [b, tag]) { n.style.left = p[0] / 3.2 + '%'; n.style.top = p[1] / 2.6 + '%'; }
   b.onclick = () => {
-    b.classList.add('on'); tag.classList.add('on'); $('#wish').className = ''; $('#wish').textContent = D.wishes[i];
+    Sound.play('star', i); b.classList.add('on'); tag.classList.add('on'); $('#wish').className = ''; $('#wish').textContent = D.wishes[i];
     lines.forEach((l, k) => l.classList.toggle('on', stars[k].classList.contains('on') && stars[(k + 1) % 6].classList.contains('on')));
-    if (stars.every(s => s.classList.contains('on'))) { $('#stars').classList.add('done'); $('#wished').hidden = false; } keepClear();
+    if (stars.every(s => s.classList.contains('on'))) { if ($('#wished').hidden) Sound.play('heart'); $('#stars').classList.add('done'); $('#wished').hidden = false; } keepClear();
   };
   $('#stars').append(b, tag); tags.push(tag); return b;
 });
@@ -102,14 +102,18 @@ function fold() {
   const h = Math.ceil(sheets[0].offsetHeight / 3); $('#note').style.setProperty('--h', h + 'px'); sheets.forEach((s, i) => { s.style.height = h * 3 + 'px'; s.style.marginTop = -i * h + 'px'; }); $('#letter').style.minHeight = h * 3 + 'px';
 }
 $('#folded').onclick = () => {
-  $('#note').classList.add('open');
+  $('#note').classList.add('open'); Sound.play('letter');
   timer = setTimeout(() => { $('#note').hidden = true; $('#letter').hidden = $('#read').hidden = false; }, World.calm ? 0 : 1750);
 };
 function refold() { $('#note').hidden = false; $('#note').classList.remove('open'); $('#letter').hidden = $('#read').hidden = true; }
 
 /* ---------- ending ---------- */
 $('#again').onclick = () => { dimStars(); refold(); go(0); };
-scenes[6].onclick = e => { if (!e.target.closest('a,button')) World.send(e.clientX, e.clientY); };
+scenes[6].onclick = e => { if (!e.target.closest('a,button')) { World.send(e.clientX, e.clientY); Sound.play('lantern'); } };
+
+/* ---------- sound button ---------- */
+function soundLabel() { $('#sound').classList.toggle('off', Sound.off); $('#sound span').textContent = Sound.off ? 'Sound off' : 'Sound on'; }
+$('#sound').onclick = () => { Sound.toggle(); soundLabel(); }; soundLabel();
 
 function relayout() { stringUp(); hang(); fold(); keepClear(); }
 addEventListener('resize', relayout); document.fonts?.ready.then(relayout);
